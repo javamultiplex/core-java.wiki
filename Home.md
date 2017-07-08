@@ -6,7 +6,7 @@ In this tutorial, you will get in-depth knowledge of following topics.
 2. Operators and Assignment
 3. Flow Control
 4. Declaration and Access Modifiers
-5. Object oriented programming concepts
+5. Object Oriented Programming Concepts
 6. Exception Handling
 7. Multithreading
 8. Inner class
