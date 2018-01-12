@@ -64,4 +64,74 @@ public class Example2 {
 1. **void destroy();** - To destroy ThreadGroup and its sub ThreadGroup.
 
 ## Example
+1) 
 
+```java
+public class Example3 {
+
+	/*
+	 * Threads in the ThreadGroup that already have higher priority won't be
+	 * affected but for newly added threads this max priority is applicable.
+	 * 
+	 */
+	public static void main(String[] args) {
+
+		ThreadGroup g1 = new ThreadGroup("Thread Group");
+		Thread t1 = new Thread(g1, "Thread1");
+		Thread t2 = new Thread(g1, "Thread2");
+		g1.setMaxPriority(3);
+		Thread t3 = new Thread(g1, "Thread3");
+		System.out.println(t1.getPriority());// 5
+		System.out.println(t2.getPriority());// 5
+		System.out.println(t3.getPriority());// 3
+
+	}
+
+}
+
+```
+
+2) 
+
+```java
+
+public class Example4 {
+
+
+	public static void main(String[] args) throws InterruptedException {
+		
+		ThreadGroup pg=new ThreadGroup("Parent Group");
+		ThreadGroup cg=new ThreadGroup(pg,"Child Group");
+		MyThread t1=new MyThread(pg,"Child Thread1");
+		MyThread t2=new MyThread(pg, "Child Thread2");
+		t1.start();
+		t2.start();
+		System.out.println(pg.activeCount());//2
+		System.out.println(pg.activeGroupCount());//1
+		pg.list();
+		Thread.sleep(10000);
+		System.out.println(pg.activeCount());//0
+		System.out.println(pg.activeGroupCount());//1
+		pg.list();
+	}
+
+}
+
+class MyThread extends Thread{
+	
+	public MyThread(ThreadGroup g,String name) {
+		super(g,name);
+	}
+	
+	public void run(){
+		System.out.println("Child Thread");
+		try{
+			Thread.sleep(5000);
+		}catch(InterruptedException exception){
+			
+		}
+	}
+	
+}
+
+```
