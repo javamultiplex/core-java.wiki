@@ -135,3 +135,33 @@ class MyThread extends Thread{
 }
 
 ```
+
+3)
+
+```java
+//Write a program to display all active thread names belong to system group.
+public class Example5 {
+
+	public static void main(String[] args) {
+
+		ThreadGroup systemGroup=Thread.currentThread().getThreadGroup().getParent();
+		Thread[] t=new Thread[systemGroup.activeCount()];
+		systemGroup.enumerate(t);
+		for(Thread t1:t){
+			System.out.println(t1.getName()+" is Daemon Thread -> "+t1.isDaemon());
+		}
+		
+	}
+
+}
+```
+
+# java.util.concurrent package
+
+The problem with traditional synchronized keyword.
+
+1. We are not having any flexibility to try for a lock without waiting.
+1. There is no way to specify maximum waiting time for a thread to get lock so that thread will wait until getting the lock which may creates performance problems which may cause deadlock.
+1. If a thread releases a lock then which waiting thread will get that lock we are not having any control on this.
+1. There is no API to list out all waiting threads for a lock.
+1. Synchronized keyword compulsory we have to used either at method level or within the method and it is not possible to use across multiple methods.
