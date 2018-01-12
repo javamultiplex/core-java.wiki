@@ -173,11 +173,13 @@ To overcome these problems sun people introduced java.util.concurrent.locks pack
 Lock object is similar to implicit lock acquired by a thread to execute synchronized method or synchronized block. Lock implementation provide more extensive operations than traditional implicit locks.
 
 ### Important methods
-1. void lock();
+1. **void lock();** - We can use this method to acquired a lock. If lock is already available then immediately current thread will get that lock. if lock is not already available then it will wait until getting the lock. It is exactly same behavior of synchronized keyword.
+1. **boolean tryLock();** - To acquired the lock without waiting. If the lock is available then thread will get that lock and return true. If the lock is not available then this method returns false and can continue its execution without waiting. In this case thread never be entered into waiting state.
+1. **boolean tryLock(long time, TimeUnit unit);** - If lock is available then thread will get the lock and continue its execution. If the lock is not available then the thread will wait until specified amount of time. Still if the lock is not available then thread can continue its execution.<br/>
+_**TimeUnit**_ -  It is an enum present in java.util.concurrent package.
+1. **void lockInterruptibly();** - Acquires the lock if it is available and returns immediately. If the lock is not available then it will wait. While waiting if the the thread is interrupted then thread won't get the lock.
+1. **void unlock();** - To release the lock. To call this methods compulsory current thread should be owner of the lock otherwise we will get runtime exception saying illegalMonitorStateException.
 
-We can use this method to acquired a lock. If lock is already available then immed
+## Reentrant lock
 
-1. boolean tryLock();
-1. boolean tryLock(long time, TimeUnit unit);
-1. void lockInterruptibly();
-1. void unlock();
+It is the implementation class of Lock Interface and it is the direct child class of Object. Reentrant means a thread can acquire same lock multiple times without any issue. Internally reentrant lock increments threads personal count whenever we call lock() method and decrements count value whenever thread calls unlock() method and lock will be released whenever count reaches zero.
