@@ -204,3 +204,174 @@ It is the implementation class of Lock Interface and it is the direct child clas
 1. **boolean isLocked();** - It returns true if the lock is acquired by same thread.
 1. **boolean isFair();** - It returns true if the fairness policy is set with true value.
 1. **Thread getOwner();** - It returns the thread which acquires the lock.
+
+### Example 
+
+1)
+```java
+public class Example1 {
+
+	public static void main(String[] args) {
+
+		ReentrantLock l = new ReentrantLock();
+		l.lock();
+		l.lock();
+		System.out.println(l.isLocked());// true
+		System.out.println(l.isHeldByCurrentThread());// true
+		System.out.println(l.getQueueLength());// 0
+		l.unlock();
+		System.out.println(l.getHoldCount());// 1
+		System.out.println(l.isLocked());// true
+		l.unlock();
+		System.out.println(l.isLocked());// false
+		System.out.println(l.isFair());// false
+
+	}
+
+}
+
+```
+2)
+```java
+public class Example2 {
+
+	public static void main(String[] args) {
+
+		Display d=new Display();
+		MyThread1 t1=new MyThread1(d, "Dhoni");
+		MyThread1 t2=new MyThread1(d, "Yuvraj");
+		t1.start();
+		t2.start();
+                /*
+		 * If we will comment Line1 and Line2 then both the threads will be executed
+		 * simultaneously and we will get irregular output.If we are not
+		 * commenting Line1 and Line2 then the thread will be executed one by
+		 * one and we will get regular output.
+		 * 
+		 */
+
+	}
+
+}
+
+class Display{
+	
+	ReentrantLock l=new ReentrantLock();
+	public void wish(String name){
+		l.lock();
+		for(int i=0;i<10;i++){
+			System.out.print("Good Morning : ");
+			try{
+				Thread.sleep(2000);
+			}catch(InterruptedException exception){
+				
+			}
+			System.out.println(name);
+		}
+		l.unlock();
+	}
+	
+}
+
+class MyThread1 extends Thread{
+	
+	Display d;
+	String name;
+	public MyThread1(Display d,String name) {
+	
+		this.d=d;
+		this.name=name;
+	}
+	public void run(){
+		d.wish(name);
+	}
+}
+```
+3)
+```java
+public class Example3 {
+
+	public static void main(String[] args) {
+
+		MyThread t1 = new MyThread("First Thread");
+		MyThread t2 = new MyThread("Second Thread");
+		t1.start();
+		t2.start();
+
+	}
+
+}
+
+class MyThread extends Thread {
+
+	static ReentrantLock l = new ReentrantLock();
+
+	public MyThread(String name) {
+		super(name);
+	}
+
+	public void run() {
+		if (l.tryLock()) {
+			System.out.println(Thread.currentThread().getName() + " got lock and performing safe operation.");
+
+			try {
+				Thread.sleep(2000);
+			} catch (InterruptedException exception) {
+			}
+			l.unlock();
+
+		} else {
+			System.out.println(Thread.currentThread().getName()
+					+ " unable to get the lock and hence performing alternative operation.");
+		}
+	}
+
+}
+
+```
+
+4)
+```java
+public class Example4 {
+
+	public static void main(String[] args) {
+
+		MyThread2 t1 = new MyThread2("First Thread");
+		MyThread2 t2 = new MyThread2("Second Thread");
+		t1.start();
+		t2.start();
+
+	}
+
+}
+
+class MyThread2 extends Thread {
+
+	static ReentrantLock l = new ReentrantLock();
+
+	public MyThread2(String name) {
+		super(name);
+	}
+
+	public void run() {
+		try {
+			do {
+				if (l.tryLock(5000, TimeUnit.MILLISECONDS)) {
+					System.out.println(Thread.currentThread().getName() + " got lock and performing safe operation.");
+					Thread.sleep(30000);
+					l.unlock();
+					System.out.println(Thread.currentThread().getName() + " released lock.");
+					break;
+				} else {
+					System.out.println(Thread.currentThread().getName() + " unable to get the lock and will try again.");
+				}
+			} while (true);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+}
+```
+
+
