@@ -59,3 +59,9 @@ public class Example2 {
 1. **int enumerate(Thread[] t);** - It copy all the active threads of current ThreadGroup into provided thread array. In this case sub ThreadGroup threads will also considered.
 1. **int enumerate(ThreadGroup[] g);** - It copy all active sub ThreadGroups into ThreadGroup array.
 1. **boolean isDaemon();** - It checks whether ThreadGroup is daemon or not.
+1. **void setDaemon(boolean b);**
+1. **void interrupt();** - To interrupt all waiting or sleeping threads present in the ThreadGroup.
+1. **void destroy();** - To destroy ThreadGroup and its sub ThreadGroup.
+
+## Example
+
