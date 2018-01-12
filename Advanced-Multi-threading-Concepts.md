@@ -183,3 +183,24 @@ _**TimeUnit**_ -  It is an enum present in java.util.concurrent package.
 ## Reentrant lock
 
 It is the implementation class of Lock Interface and it is the direct child class of Object. Reentrant means a thread can acquire same lock multiple times without any issue. Internally reentrant lock increments threads personal count whenever we call lock() method and decrements count value whenever thread calls unlock() method and lock will be released whenever count reaches zero.
+
+### Constructors
+
+* **ReentrantLock l=new ReentrantLock();** It creates an instance of Reentrant lock.
+* **ReentrantLock l=new ReentrantLock(boolean fairness);** - It creates Reentrant lock with the given fairness policy. If the fairness is true then longest waiting thread can acquire the lock if it is available ie it follows first come first serve policy. If the fairness is false then which waiting thread will get the chance we can't expect. The default value for the fairness is false.
+
+### Important methods
+
+1. **void lock();**
+1. **boolean tryLock();**
+1. **boolean tryLock(long l, TimeUnit t);**
+1. **void lockInterruptibly();**
+1. **void unlock();**
+1. **int getHoldCount();** - It returns number of holds on this lock by current thread.
+1. **boolean isHeldByCurrentThread();** - It returns true if only if lock is hold by current thread.
+1. **int getQueueLength()l** - It returns number of threads waiting for the lock.
+1. **Collection getQueuedThreads();** - It returns collections of threads which are waiting to get the lock. 
+1. **boolean hasQueuedThreads();** - It returns true if any thread waiting to get the lock.
+1. **boolean isLocked();** - It returns true if the lock is acquired by same thread.
+1. **boolean isFair();** - It returns true if the fairness policy is set with true value.
+1. **Thread getOwner();** - It returns the thread which acquires the lock.
