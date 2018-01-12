@@ -165,3 +165,19 @@ The problem with traditional synchronized keyword.
 1. If a thread releases a lock then which waiting thread will get that lock we are not having any control on this.
 1. There is no API to list out all waiting threads for a lock.
 1. Synchronized keyword compulsory we have to used either at method level or within the method and it is not possible to use across multiple methods.
+
+To overcome these problems sun people introduced java.util.concurrent.locks package in 1.5 version. It also provides several enhancement to the programmer to provide more control on concurrency.
+
+## Lock Interface
+
+Lock object is similar to implicit lock acquired by a thread to execute synchronized method or synchronized block. Lock implementation provide more extensive operations than traditional implicit locks.
+
+### Important methods
+1. void lock();
+
+We can use this method to acquired a lock. If lock is already available then immed
+
+1. boolean tryLock();
+1. boolean tryLock(long time, TimeUnit unit);
+1. void lockInterruptibly();
+1. void unlock();
