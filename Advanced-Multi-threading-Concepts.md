@@ -9,11 +9,11 @@
 ### [**Thread Pool(Executor Framework)**](#pool)
 * [_**Callable and Future**_](#callfuture)
 
-### **Difference between Callable and Runnable?**
+### [**Difference between Callable and Runnable?**](#difcalrun)
 
-### **Thread Local**
+### [**Thread Local**](#local)
 
-### **Thread Local vs Inheritance**
+### [**Thread Local vs Inheritance**](#inheritance)
 
 ***
 
@@ -519,7 +519,7 @@ class MyCallable implements Callable<Object> {
 
 ```
 
-# Difference between Runnable and Callable?
+# <a id="difcalrun"></a>Difference between Runnable and Callable?
 
 Runnable | Callable
 ---|---
@@ -530,7 +530,7 @@ Within the run() method if there is any chance of raising checked exception comp
 Present in java.lang package| Present in java.util.concurrent package
 Introduced in 1.0 version | Introduced in 1.5 version
 
-# Thread Local
+# <a id="local"></a>Thread Local
 
 ThreadLocal class provides Thread Local variables. ThreadLocal class maintains values per thread basis. Each ThreadLocal object maintains a separate value like user id, transaction id etc for each thread that access that object. Thread can access its local value, can manipulate its value and even can remove its value. In every part of the code which is executed by the thread we can access its local variable.
 
@@ -644,7 +644,7 @@ class Customer extends Thread {
 }
 
 ```
-# ThreadLocal vs Inheritance
+# <a id="inheritance></a>"ThreadLocal vs Inheritance
 
 * Parent threads ThreadLocal variables by default not available to the child thread. If we want to make parent threads thread local variable value available to the child thread then we should go for **InheritableThreadLocal** class.
 * By default child thread value is exactly same as parent thread value but we can provide customize value for child thread by overriding childValue() method.
