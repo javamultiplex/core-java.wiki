@@ -625,3 +625,73 @@ class Customer extends Thread {
 }
 
 ```
+# ThreadLocal vs Inheritance
+
+* Parent threads ThreadLocal variables by default not available to the child thread. If we want to make parent threads thread local variable value available to the child thread then we should go for **InheritableThreadLocal** class.
+* By default child thread value is exactly same as parent thread value but we can provide customize value for child thread by overriding childValue() method.
+
+## Constructor
+
+* **InheritableThreadLocal tl=new InheritableThreadLocal();**
+
+## Methods
+
+InheritableThreadLocal is the child class of ThreadLocal and hence all methods present in ThreadLocal by default available to InheritableThreadLocal. In addition to these methods it contains only one method.
+
+**public Object childValue(Object parentValue);**
+
+## Example
+
+```java
+public class Example1 {
+
+	
+	public static void main(String[] args) {
+		ParentThread pt=new ParentThread();
+		pt.start();
+	}
+}
+
+class ParentThread extends Thread {
+
+	public static InheritableThreadLocal<Object> tl = new InheritableThreadLocal<Object>() {
+
+		public Object childValue(Object p) {
+			return "CC";
+		}
+
+	};
+
+	public void run() {
+		tl.set("PP");
+		System.out.println("Parent Thread Value = " + tl.get());
+		ChildThread ct=new ChildThread();
+		ct.start();
+	}
+
+}
+
+class ChildThread extends Thread{
+	
+	public void run(){
+		System.out.println("Child thread value = "+ParentThread.tl.get());
+	}
+	
+}
+
+```
+
+In above program output is as follows.
+
+_**Parent thread value=PP<br/>**_
+_**Child thread value=CC**_
+
+If we replace InheritableThreadLocal with ThreadLocal and if we are not overriding childValue() method then the output is as follows.
+
+_**Parent thread value=PP<br/>**_
+_**Child thread value=null**_
+
+If we are maintaining InheritableThreadLocal and not overriding childValue() method then output is as follows.
+
+_**Parent thread value=PP<br/>**_
+_**Child thread value=PP**_
