@@ -449,3 +449,53 @@ public Object call() throws Exception
 ```
 If we submit a callable object to executor then after completing the job, thread return an object of the type Future ie Future object can be used to retrieve the result from Callable job.
 
+## Example
+
+```java
+public class Example2 {
+
+	public static void main(String[] args) throws InterruptedException, ExecutionException {
+
+		MyCallable[] jobs={
+				
+			
+				new MyCallable(10),
+				new MyCallable(20),
+				new MyCallable(30),
+				new MyCallable(40),
+				new MyCallable(50),
+				new MyCallable(60)
+				
+		};
+		
+		ExecutorService service=Executors.newFixedThreadPool(3);
+		for(MyCallable job:jobs){
+			Future<Object> f=service.submit(job);
+			System.out.println(f.get());
+		}
+		service.shutdown();
+		
+	}
+
+}
+
+class MyCallable implements Callable<Object> {
+
+	int num;
+
+	public MyCallable(int num) {
+		this.num = num;
+	}
+
+	public Object call() throws Exception {
+		System.out.println(Thread.currentThread().getName() + " is resposible to find sum of first " + num + " numbers");
+		int sum = 0;
+		for (int i = 1; i <= num; i++) {
+			sum += i;
+		}
+		return sum;
+	}
+
+}
+
+```
