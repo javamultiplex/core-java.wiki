@@ -380,4 +380,16 @@ Creating a new thread for every job may create performance and memory problem. T
 ```java
 ExecutorService service=Executors.newFixedThreadPool(3);
 ```
+We can submit a Runnable job by try using submit method.
+
+```java
+service.submit(job);
+```
+We can shutdown executor service by using shutdown() method.
+
+```java
+service.shutdown();
+```
+
+## Example
 
