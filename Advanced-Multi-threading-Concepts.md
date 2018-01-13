@@ -513,4 +513,25 @@ Introduced in 1.0 version | Introduced in 1.5 version
 
 # Thread Local
 
-ThreadLocal class provides Thread Local variables. ThreadLocal class maintains values per thread basis. For each thread that access that object ThreadLocal object maintains a seperate value like user id, transaction id etc.
+ThreadLocal class provides Thread Local variables. ThreadLocal class maintains values per thread basis. Each ThreadLocal object maintains a separate value like user id, transaction id etc for each thread that access that object. Thread can access its local value, can manipulate its value and even can remove its value. In every part of the code which is executed by the thread we can access its local variable.
+
+**Example**- Consider a servlet which invokes some business methods. We have a requirement to generate a unique transaction id for each and every request and we have to pass this transaction id to the business methods. For this requirement we can use ThreadLocal class to maintain a separate transaction id for every request ie for every thread.
+
+### Note
+
+1. ThreadLocal class introduced in 1.2v and enhanced in 1.5v.
+1. ThreadLocal can be associated with thread scope.
+1. Total code which is executed by the thread has access to corresponding ThreadLocal variable.
+1. A thread can access its own local variable and can't access other ThreadLocal variables.
+1. One thread entered into dead state all its local variables are by default eligible for garbage collection.
+
+## Constructor
+
+* **ThreadLocal tl=new ThreadLocal();** - Creats a ThreadLocal variable.
+
+## Methods
+
+1. **Object get();** - Returns the value of ThreadLocal variable associated with every thread.
+1. **Object initialValue();** - Returns initial value of ThreadLocal variable associated with current thread. The default implementation of this method returns null. To customize our own initial value we have to override this method.
+1. **void set(Object newValue);** - To set a new value.
+1. **void remove();** - To remove the value of ThreadLocal variable associated with current thread. It is newly added method in 1.5 version. After removal If we are trying to access it will be reinitialized once again by invoking its initial value method.
