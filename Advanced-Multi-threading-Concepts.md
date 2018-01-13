@@ -499,3 +499,14 @@ class MyCallable implements Callable<Object> {
 }
 
 ```
+
+# Difference between Runnable and Callable
+
+Runnable | Callable
+---|---
+If a thread is not required to return anything after completing the job then we should go for Runnable. | If a thread is required to return something after completing the job then we should go for Callable.
+Contains only one method run() | Contains only one method call()
+Runnable job not required to return anything and hence return type of run() method is void | Callable job is required to return something and hence return type of call() method is Object
+Within the run() method if there is any chance of raising checked exception compulsory we should handle by using try catch because we can't use throws keyword for run() method|Inside call() method if there is any chance of raising checked exception then we are not required to handle by using try catch because call() method already throws Exception
+Present in java.lang package| Present in java.util.concurrent package
+Introduced in 1.0 version | Introduced in 1.5 version
