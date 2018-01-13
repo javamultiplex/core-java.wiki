@@ -393,3 +393,59 @@ service.shutdown();
 
 ## Example
 
+```java
+public class Example1 {
+
+	public static void main(String[] args) {
+
+		PrintJob[] jobs = {
+
+				new PrintJob("Rohit"), 
+				new PrintJob("Bhavna"), 
+				new PrintJob("Shivani"), 
+				new PrintJob("Javamultiplex"),
+				new PrintJob("Sumit") };
+
+		ExecutorService service = Executors.newFixedThreadPool(3);
+		for (PrintJob job : jobs) {
+			service.submit(job);
+		}
+		service.shutdown();
+
+	}
+}
+
+class PrintJob implements Runnable {
+
+	String name;
+
+	public PrintJob(String name) {
+		this.name = name;
+	}
+
+	@Override
+	public void run() {
+		System.out.println(name + " job started by Thread : " + Thread.currentThread().getName());
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException exception) {
+
+		}
+		System.out.println(name + " job completed by Thread : " + Thread.currentThread().getName());
+	}
+
+}
+```
+In above example three threads are responsible to execute 5 jobs so that a single thread can be reused for multiple jobs.
+
+_**Note - While developing web servers and Application servers we can use Thread Pool concept.**_
+
+## Callable and Future
+
+In the case of Runnable job thread won't return anything after completing the job. If a thread is required to return some result after execution then we should go for Callable. Callable interface contains only one method.
+
+```java
+public Object call() throws Exception
+```
+If we submit a callable object to executor then after completing the job, thread return an object of the type Future ie Future object can be used to retrieve the result from Callable job.
+
