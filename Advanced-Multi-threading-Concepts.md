@@ -644,7 +644,7 @@ class Customer extends Thread {
 }
 
 ```
-# <a id="inheritance></a>"ThreadLocal vs Inheritance
+# <a id="inheritance"></a>"ThreadLocal vs Inheritance
 
 * Parent threads ThreadLocal variables by default not available to the child thread. If we want to make parent threads thread local variable value available to the child thread then we should go for **InheritableThreadLocal** class.
 * By default child thread value is exactly same as parent thread value but we can provide customize value for child thread by overriding childValue() method.
