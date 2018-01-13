@@ -500,7 +500,7 @@ class MyCallable implements Callable<Object> {
 
 ```
 
-# Difference between Runnable and Callable
+# Difference between Runnable and Callable?
 
 Runnable | Callable
 ---|---
@@ -535,3 +535,93 @@ ThreadLocal class provides Thread Local variables. ThreadLocal class maintains v
 1. **Object initialValue();** - Returns initial value of ThreadLocal variable associated with current thread. The default implementation of this method returns null. To customize our own initial value we have to override this method.
 1. **void set(Object newValue);** - To set a new value.
 1. **void remove();** - To remove the value of ThreadLocal variable associated with current thread. It is newly added method in 1.5 version. After removal If we are trying to access it will be reinitialized once again by invoking its initial value method.
+
+## Example
+
+1)
+
+```java
+public class Example1 {
+
+	public static void main(String[] args) {
+		
+		ThreadLocal<String> tl=new ThreadLocal<String>();
+		System.out.println(tl.get());//null
+		tl.set("Durga");
+		System.out.println(tl.get());//Durga
+		tl.remove();
+		System.out.println(tl.get());//null
+		
+	}
+	
+}
+
+```
+
+2)
+
+```java
+public class Example2 {
+
+	
+	public static void main(String[] args) {
+		
+		ThreadLocal<Object> tl=new ThreadLocal<Object>(){
+			
+			public Object initialValue(){
+				return "abc";
+			}
+			
+		};
+		
+		System.out.println(tl.get());//abc
+		tl.set("Durga");
+		System.out.println(tl.get());//Durga
+		tl.remove();
+		System.out.println(tl.get());//abc
+		
+	}
+	
+}
+
+```
+
+3)
+
+```java
+public class Example3 {
+
+	public static void main(String[] args) {
+		
+		Customer c1=new Customer("One");
+		Customer c2=new Customer("Two");
+		Customer c3=new Customer("Three");
+		c1.start();
+		c2.start();
+		c3.start();
+		
+	}
+	
+}
+
+class Customer extends Thread {
+
+	static Integer custId = 0;
+	private static ThreadLocal<Object> tl = new ThreadLocal<Object>() {
+
+		protected Integer initialValue() {
+			return ++custId;
+		}
+	};
+
+	public Customer(String name) {
+		super(name);
+	}
+
+	public void run() {
+		System.out.println(Thread.currentThread().getName() + " executing with customer id : " + tl.get());
+	}
+
+}
+
+```
