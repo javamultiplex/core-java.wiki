@@ -3,11 +3,11 @@
 ### [**Thread Group**](#thread-group)
   * [_**Constructors**_](#thread-group-constructors)
   * [_**Important Methods**_](#thread-group-methods)
-### **java.util.concurrent Package**
-* _**Lock Interface**_
-* _**Reentrant Lock**_
-### **Thread Pool(Executor Framework)**
-* _**Callable and Future**_
+### [**java.util.concurrent Package**](#con-pack)
+* [_**Lock Interface**_](#lock)
+* [_**Reentrant Lock**_](#reentrant)
+### [**Thread Pool(Executor Framework)**](#pool)
+* [_**Callable and Future**_](#callfuture)
 
 ### **Difference between Callable and Runnable?**
 
@@ -66,7 +66,7 @@ public class Example2 {
 }
 ```
 
-## <a href="thread-group-methods"></a>Important methods
+## <a id="thread-group-methods"></a>Important methods
 
 1. **String getName();** - It returns name of the ThreadGroup.
 1. **int getMaxPriority();** - It returns max priority of ThreadGroup.
@@ -175,7 +175,7 @@ public class Example5 {
 }
 ```
 
-# java.util.concurrent package
+# <a id="con-pack"></a>java.util.concurrent package
 
 The problem with traditional synchronized keyword.
 
@@ -187,7 +187,7 @@ The problem with traditional synchronized keyword.
 
 To overcome these problems sun people introduced java.util.concurrent.locks package in 1.5 version. It also provides several enhancement to the programmer to provide more control on concurrency.
 
-## Lock Interface
+## <a id="lock"></a>Lock Interface
 
 Lock object is similar to implicit lock acquired by a thread to execute synchronized method or synchronized block. Lock implementation provide more extensive operations than traditional implicit locks.
 
@@ -199,7 +199,7 @@ _**TimeUnit**_ -  It is an enum present in java.util.concurrent package.
 1. **void lockInterruptibly();** - Acquires the lock if it is available and returns immediately. If the lock is not available then it will wait. While waiting if the the thread is interrupted then thread won't get the lock.
 1. **void unlock();** - To release the lock. To call this methods compulsory current thread should be owner of the lock otherwise we will get runtime exception saying illegalMonitorStateException.
 
-## Reentrant lock
+## <a id="reentrant"></a>Reentrant lock
 
 It is the implementation class of Lock Interface and it is the direct child class of Object. Reentrant means a thread can acquire same lock multiple times without any issue. Internally reentrant lock increments threads personal count whenever we call lock() method and decrements count value whenever thread calls unlock() method and lock will be released whenever count reaches zero.
 
@@ -392,7 +392,7 @@ class MyThread2 extends Thread {
 
 }
 ```
-# Thread Pools(Executor Framework)
+# <a id="pool"></a>Thread Pools(Executor Framework)
 
 Creating a new thread for every job may create performance and memory problem. To overcome this we should go for thread pool. Thread pool is a pool of already created threads ready to do our job. Java 1.5 version introduces **Thread Pool Framework** to implement thread pool. Thread Pool Framework also known as Executor Framework. We can create a thread pool as follows.
 
@@ -459,7 +459,7 @@ In above example three threads are responsible to execute 5 jobs so that a singl
 
 _**Note - While developing web servers and Application servers we can use Thread Pool concept.**_
 
-## Callable and Future
+## <a id="callfuture"></a>Callable and Future
 
 In the case of Runnable job thread won't return anything after completing the job. If a thread is required to return some result after execution then we should go for Callable. Callable interface contains only one method.
 
