@@ -9,6 +9,7 @@ In this tutorial, you will get in-depth knowledge of following topics.
 5. Object Oriented Programming Concepts
 6. Exception Handling
 7. Multithreading
+8. [Advance Multithreading Concepts](https://github.com/javamultiplex/core-java/wiki/Advanced-Multi-threading-Concepts)
 8. Inner class
 9. java.lang package
 10. File I/O
