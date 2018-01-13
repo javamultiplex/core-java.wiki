@@ -1,8 +1,8 @@
 # Topics
 
 ### [**Thread Group**](#thread-group)
-  * _**Constructors**_
-  * _**Important Methods**_
+  * [_**Constructors**_](#thread-group-constructors)
+  * [_**Important Methods**_](#thread-group-methods)
 ### **java.util.concurrent Package**
 * _**Lock Interface**_
 * _**Reentrant Lock**_
@@ -42,7 +42,7 @@ public class Example1 {
 
 **ThreadGroup** is a java class present in **java.lang package** and it is direct child of Object.
 
-## Constructors
+## <a href="thread-group-constructors"></a>Constructors
 
 * **ThreadGroup g=new ThreadGroup(String groupName);**
 It creates a new ThreadGroup with the specified group name. The parent of this new group is the ThreadGroup of currently executing thread.
@@ -66,7 +66,7 @@ public class Example2 {
 }
 ```
 
-## Important methods
+## <a href="thread-group-methods"></a>Important methods
 
 1. **String getName();** - It returns name of the ThreadGroup.
 1. **int getMaxPriority();** - It returns max priority of ThreadGroup.
