@@ -17,7 +17,7 @@
 
 ***
 
-# <a href="thread-group"></a>Thread Group
+# <a id="thread-group"></a>Thread Group
 
 Based on functionality we can group threads into a single unit which is nothing but a Thread Group. That is Thread Group contains a group of threads.In addition to threads, Thread Group can also contains sub Thread Groups.<br/>
 
@@ -42,7 +42,7 @@ public class Example1 {
 
 **ThreadGroup** is a java class present in **java.lang package** and it is direct child of Object.
 
-## <a href="thread-group-constructors"></a>Constructors
+## <a id="thread-group-constructors"></a>Constructors
 
 * **ThreadGroup g=new ThreadGroup(String groupName);**
 It creates a new ThreadGroup with the specified group name. The parent of this new group is the ThreadGroup of currently executing thread.
