@@ -373,5 +373,11 @@ class MyThread2 extends Thread {
 
 }
 ```
+# Thread Pools(Executor Framework)
 
+Creating a new thread for every job may create performance and memory problem. To overcome this we should go for thread pool. Thread pool is a pool of already created threads ready to do our job. Java 1.5 version introduces **Thread Pool Framework** to implement thread pool. Thread Pool Framework also known as Executor Framework. We can create a thread pool as follows.
+
+```java
+ExecutorService service=Executors.newFixedThreadPool(3);
+```
 
