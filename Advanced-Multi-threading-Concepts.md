@@ -510,3 +510,7 @@ Runnable job not required to return anything and hence return type of run() meth
 Within the run() method if there is any chance of raising checked exception compulsory we should handle by using try catch because we can't use throws keyword for run() method|Inside call() method if there is any chance of raising checked exception then we are not required to handle by using try catch because call() method already throws Exception
 Present in java.lang package| Present in java.util.concurrent package
 Introduced in 1.0 version | Introduced in 1.5 version
+
+# Thread Local
+
+ThreadLocal class provides Thread Local variables. ThreadLocal class maintains values per thread basis. For each thread that access that object ThreadLocal object maintains a seperate value like user id, transaction id etc.
