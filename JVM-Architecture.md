@@ -40,3 +40,65 @@ After loading .class file immediately JVM creates an object for that loaded clas
 [[images/15.png]]
 
 The class Class object can be used by programmer to get class level information like methods information, variables information, constructor information etc.
+
+## Example
+
+```java
+class Student {
+
+	private int name;
+	private int rollNumber;
+
+	public int getName() {
+		return name;
+	}
+
+	public void setName(int name) {
+		this.name = name;
+	}
+
+	public int getRollNumber() {
+		return rollNumber;
+	}
+
+	public void setRollNumber(int rollNumber) {
+		this.rollNumber = rollNumber;
+	}
+
+}
+
+public class Example1 {
+
+	public static void main(String[] args) throws ClassNotFoundException {
+
+		Class c = Student.class;
+		Method[] m = c.getDeclaredMethods();
+		for (Method m1 : m) {
+			System.out.println(m1.getName());
+		}
+	}
+
+}
+
+```
+For every loaded type only one class object will be created even though we are using the class multiple times in our program.
+
+```java
+public class Example2 {
+
+	public static void main(String[] args) {
+
+		Student s1 = new Student();
+		Class c1 = s1.getClass();
+		Student s2 = new Student();
+		Class c2 = s2.getClass();
+		System.out.println(c1.hashCode());
+		System.out.println(c2.hashCode());
+		System.out.println(c1 == c2);// true
+
+	}
+
+}
+
+```
+In the above program even though we are using Student class multiple times only one Class class object got created.
