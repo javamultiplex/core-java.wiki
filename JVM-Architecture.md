@@ -155,3 +155,9 @@ It is the child class of bootstrap class loader. It is responsible to load class
 It is the child class of Extension class loader. This class loader is responsible to load classes from  application classpath. It internally uses environment variable classpath.  It is implemented in java and the corresponding .class file name is sun.misc.Launher$AppClassLoader.class.
 
 [[images/10.png]]
+
+# How class loader works?
+
+[[images/9.png]]
+Class loader follows delegation hierarchy principle. whenever jvm come across a particular class first it will check whether the corresponding .class is already loaded or not. if it is already loaded in method area then jvm will consider that loaded class. If it is not loaded then JVM request class loader subsystem to load that particular class. Then class loaded subsystem handover the request to Application class loader. Application class loader delegates the request to Extension class loader which intern delegates the request to Bootstrap class loader. Then bootstrap class loader will search in bootstrap class path. if it is available then the corresponding .class will be loaded by bootstrap class loader. if is not available then Bootstrap class loader delegates the request to extension class loader. Extension class loader will search in extension classpath. If it is available then it will be loaded otherwise extension class loader delegates the request to Application class loader. Application class loader will search in application class path. If it is available then it will be loaded otherwise we will get runtime exception saying **NoClassDefFoundError** or **ClassNotFoundException**.
+
