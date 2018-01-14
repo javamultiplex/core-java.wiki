@@ -161,3 +161,44 @@ It is the child class of Extension class loader. This class loader is responsibl
 [[images/9.png]]
 Class loader follows delegation hierarchy principle. whenever jvm come across a particular class first it will check whether the corresponding .class is already loaded or not. if it is already loaded in method area then jvm will consider that loaded class. If it is not loaded then JVM request class loader subsystem to load that particular class. Then class loaded subsystem handover the request to Application class loader. Application class loader delegates the request to Extension class loader which intern delegates the request to Bootstrap class loader. Then bootstrap class loader will search in bootstrap class path. if it is available then the corresponding .class will be loaded by bootstrap class loader. if is not available then Bootstrap class loader delegates the request to extension class loader. Extension class loader will search in extension classpath. If it is available then it will be loaded otherwise extension class loader delegates the request to Application class loader. Application class loader will search in application class path. If it is available then it will be loaded otherwise we will get runtime exception saying **NoClassDefFoundError** or **ClassNotFoundException**.
 
+## Example
+
+``` java
+public class Example3 {
+
+	public static void main(String[] args) throws ClassNotFoundException {
+
+		/*
+		 * BootStrap class loader is responsible and we will get null as answer
+		 * because it is not written in java.
+		 */
+		System.out.println(String.class.getClassLoader());
+		/*
+		 * Application class path is responsible because Example3.class is present
+		 * in current working directory
+		 * sun.misc.Launcher$AppClassLoader@73d16e93
+		 */
+		System.out.println(Example3.class.getClassLoader());
+		/*
+		 * Assume Student class is present in current working directory and
+		 * extension class path then Extension class path is responsible and we
+		 * will get sun.misc.Launcher$ExtClassLoader@73d16e93
+		 */
+		System.out.println(Student.class.getClassLoader());
+
+	}
+}
+```
+
+**Note**
+1. BootStrap is not java object hence we got null in the first case but extension and application class loaders are java objects hence we are getting corresponding output for the remaining two SOP's [classname@hashcode_in_hexadecimal]
+1. Class loader subsystem will give the highest priority for bootstrap classpath and then extension class path followed by application classpath.
+
+# Need of customized class loader
+
+Default class loaders will load .class file only once even though we are using multiple times that class in our program. after loading .class file if it is modified outside then default class loader won't load updated version of class file(because .class file already available in method area).
+we can resolve this problem by defining our own customized class loader. The main advantage of customized class loader is we  can control class loading machenism based on our requirement. 
+For example - we can load .class file separately every time so that updated version available to our program.
+
+
+[[images/12.png]]
