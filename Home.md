@@ -23,4 +23,4 @@ In this tutorial, you will get in-depth knowledge of following topics.
 18. Interface and Abstract classes
 19. Development
 20. Assertion
-21. JVM architecture
+21. [JVM architecture](https://github.com/javamultiplex/core-java/wiki/JVM-Architecture)
