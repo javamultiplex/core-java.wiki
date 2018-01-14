@@ -13,3 +13,30 @@ it is a software simulation of a machine which can perform operations like a phy
 
 #### Note - JVM is the part of JRE(part of JDK) and it is responsible to load and run java class files.
 
+
+# Basic Architecture diagram of JVM
+
+[[images/13.jpg]]
+
+Class loader subsystem is responsible for the following three activities.
+1. Loading 
+1. Linking
+1. Initialization
+
+## Loading
+
+Loading means reading class files and store corresponding binary data in method area. For each class file JVM will store corresponding information in the method area.
+
+* Fully qualified name of class
+* Fully qualified name of immediate parent class
+* Methods information
+* Variables information
+* Constructors information
+* Modifier information
+* Constant pool information etc
+
+After loading .class file immediately JVM creates an object for that loaded class in the heap memory of type java.lang.Class.
+
+[[images/15.png]]
+
+The class Class object can be used by programmer to get class level information like methods information, variables information, constructor information etc.
