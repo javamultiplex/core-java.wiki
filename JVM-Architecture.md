@@ -202,3 +202,52 @@ For example - we can load .class file separately every time so that updated vers
 
 
 [[images/12.png]]
+
+## How to define customized class loader?
+
+We can define our own customized class loader by extending **java.lang.ClassLoader** class.
+
+```java
+public class Example4 {
+
+	public static void main(String[] args) throws ClassNotFoundException {
+
+		Test test = new Test();
+		MyClassLoader classLoader = new MyClassLoader();// Loaded by default classloader
+		classLoader.loadClass("Test");// Loaded by customized classloader
+		classLoader.loadClass("Test");// Loaded by customized classloader
+	}
+
+}
+
+class MyClassLoader extends ClassLoader {
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see java.lang.ClassLoader#loadClass(java.lang.String)
+	 */
+	@Override
+	public Class<?> loadClass(String name) throws ClassNotFoundException {
+
+		/*
+		 * Check for update and load updated .class file and return
+		 * corresponding class file.
+		 */
+		return null;
+	}
+
+}
+
+class Test {
+
+}
+
+```
+
+While developing web servers and application servers usually we can go for customized class loaders to customize class loading mechanism.
+
+## What is need of ClassLoader class?
+
+We can use **java.lang.ClassLoader** class to define our own customized class loaders. Every class loader in java should be child class of **java.lang.ClassLoader** class either directly or indirectly. Hence this class acts as base class for all customized class loaders.
+
