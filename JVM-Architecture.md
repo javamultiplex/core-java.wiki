@@ -251,3 +251,37 @@ While developing web servers and application servers usually we can go for custo
 
 We can use **java.lang.ClassLoader** class to define our own customized class loaders. Every class loader in java should be child class of **java.lang.ClassLoader** class either directly or indirectly. Hence this class acts as base class for all customized class loaders.
 
+# Various memory area present inside JVM
+
+Whenever JVM loads and runs a java program it needs memory to store several things like Bytecode, objects, variables etc
+Total JVM memory organized into the following 5 categories.
+1. Method Area
+1. Heap Area
+1. Stack Memory
+1. PC Registers
+1. Native method stacks
+
+## Method Area
+
+1. For every JVM one method area will be available.
+1. Method area will be created at the time of JVM Start up.
+1. Inside Method area class level binary data including static variables will be stored.
+1. Constant pools of a class will be stored inside method area.
+1. Method area can be accessed by multiple threads simultaneously.
+
+[[images/14.png]]
+
+## Heap Area
+
+1. For every JVM one heap area is available.
+1. Heap area will be created at the time of jvm start up.
+1. Object and corresponding instance variables will be stored in the heap area.
+1. Every array in java is object only hence arrays also will be stored in the heap area.
+1. Heap area can be accessed by multiple threads and hence the data stored in the heap memory is not thread safe.
+1. Heap area need not be continuous.
+
+[[images/1.png]]
+
+### Program to display heap memory statistics?
+
+Java application can communicate with JVM by using Runtime object. Runtime class present in java.lang package and it is a singleton class. We can create Runtime object as follows.
