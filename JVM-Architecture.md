@@ -285,3 +285,28 @@ Total JVM memory organized into the following 5 categories.
 ### Program to display heap memory statistics?
 
 Java application can communicate with JVM by using Runtime object. Runtime class present in java.lang package and it is a singleton class. We can create Runtime object as follows.
+
+_**Runtime r=Runtime.getRuntime();**_
+
+Once we got Runtime object we can call the following methods on that object.
+
+1. maxMemory() - it returns the number of bytes of max memory allocated to the heap.
+1. totalMemory() - it returns number of bytes of total memory allocated to the heap(Initial memory).
+1. freeMemory() - It returns number of bytes of free memory present in the heap.
+
+```java
+public class Example5 {
+
+	public static void main(String[] args) {
+
+		double mb = 1024 * 1024;
+		Runtime runtime = Runtime.getRuntime();
+		System.out.println("Max memory :" + runtime.maxMemory() / mb);
+		System.out.println("Total memory: " + runtime.totalMemory() / mb);
+		System.out.println("Free memory: " + runtime.freeMemory() / mb);
+		System.out.println("Consumed memory: " + (runtime.totalMemory() - runtime.freeMemory()) / mb);
+	}
+
+}
+
+```
