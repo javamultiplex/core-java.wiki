@@ -310,3 +310,17 @@ public class Example5 {
 }
 
 ```
+
+
+### How to set max and min heap size?
+
+Heap memory is finite memory but based on our requirement we can set max and min heap sizes ie we can increase and decrease the heap size based on our requirement. we can use the following flags with java command.
+
+**-Xmx** = To set maximum heap size(max memory)
+```java
+java - Xmx512M HeapDemo - This command will set max heap size as 512 MB.
+```
+**-Xms**  = We can use this command to set minimum heap size(total memory)
+```java
+java -Xms64M HeapDemo - To set minimum heap size as 64 MB.
+```
