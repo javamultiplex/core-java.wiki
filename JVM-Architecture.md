@@ -324,3 +324,18 @@ java - Xmx512M HeapDemo - This command will set max heap size as 512 MB.
 ```java
 java -Xms64M HeapDemo - To set minimum heap size as 64 MB.
 ```
+
+## Stack Memory
+
+For every thread JVM will create a separate stack at the time of thread creation. Each and every method call performed by that thread will be stored in the stack including local variables also. After completing a method the corresponding entry from the stack will be removed. after completing all method calls the stack will become empty and that empty stack will be destroyed by the JVM just before terminating the thread. Each entry in the stack is called stack frame or activation record.The data stored in the Stack is available only for the corresponding thread and not available to the remaining threads hence this data is thread safe.
+
+[[images/2.png]]
+
+Each Stack frame has three parts.
+
+1. **Local Variable Array** - It contains all parameters and local variables of the method. Each slot in the array is of 4 bytes. Values of type int, float and reference occupy one entry in the array. Values of double and long occupy two consecutive entries in the array.byte, short and char values will be converted to int type before storing and occupy one slot but the way of storing boolean values is varied from JVM to JVM but most of the JVM follow one slot for boolean values.
+1. **Operand Stack** - JVM uses operand stack as work space. Some instructions can push the values to the operand stack and some instructions can pop values from operand stack and some instructions can perform required operations.
+1. **Frame Data** - it contains all symbolic references related to that method it also contains a reference to exception table which provides corresponding catch block information in the case of exceptions.
+
+[[images/3.png]]
+
