@@ -381,3 +381,17 @@ class Test {
        This process will be continued for every method once if any method count reaches threshold value then JIT compiler identifies that this method is repeatedly used method(Hot Spot). Immediately JIT compiler compiles that method and generates the corresponding native code. Next time JVM come accross that method call then JVM uses native code directly and executes it instead of interpreting once again so that performance of the system will be improved. The threshold count varied from JVM to JVM.
 
         Some advanced JIT compiler will recompile generated native code if count reaches threshold value second time so that more optimized machine code will be generated. Internally profiler, which is the part of JIT compiler is responisble to identify hot spots.
+
+### Note 
+
+1. JVM interprets total program at least once.
+1. JIT compilation is applicable only for repeatedly required methods not for every method.
+
+[[images/5.png]]
+
+# Java Native Interface (JNI)
+
+JNI acts as mediator for java method calls and corresponding native libraries ie JNI is responsible to provide information about native libraries to the JVM. Native method library provides or holds native libraries information.
+
+[[images/6.png]]
+
