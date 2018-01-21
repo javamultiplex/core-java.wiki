@@ -339,3 +339,32 @@ Each Stack frame has three parts.
 
 [[images/3.png]]
 
+## PC Registers(Program Counter Register)
+
+For every thread a separate PC register will be created at the time of Thread creation. PC registers contains the address of current executing instruction. once instruction execution completes automatically PC register will be incremented to hold address of next instruction.
+
+## Native method stacks
+
+For every thread JVM will create a separate native method stack. All native method calls invoked by the thread will be stored in the corresponding native method stack.
+
+### Note
+
+1. Method area, Heap area and Stack area are considered as important memory areas with respect to programmer. 
+1. Method area and Heap area are per JVM whereas Stack area, PC register and Native method stack are per thread.
+1. Static variables will be stored in method area, instance variables will be stored in heap area, local variables will be stored in stack area.
+
+### Example
+
+```java
+class Test {
+	Student s1 = new Student();
+	static Student s2 = new Student();
+	public static void main(String[] args) {
+		Test t = new Test();
+		Student s3 = new Student();
+	}
+
+}
+```
+
+[[images/4.png]]
