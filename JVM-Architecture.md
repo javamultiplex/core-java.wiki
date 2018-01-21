@@ -368,3 +368,16 @@ class Test {
 ```
 
 [[images/4.png]]
+
+# Execution Engine
+
+1. This is the central component of JVM. 
+1. Execution engine is responsible to execute java class files.
+1. It mainly contains two components interpreter and JIT Compiler.
+
+   * **Interpreter** - It is responsible to read byte code and interpret into machine code(Native code) and execute that machine code line by line. The problem with interpreter is, it interprets every time even same method invokes multiples. Which reduces performance of the system. To overcome this problem sun people introduced JIT compiler in 1.1 version.
+   * **JIT Compiler** - The main purpose of JIT compiler is to improve performance internally JIT compiler maintains a separate count for every method. Whenever JVM come across any method call first that method will be interpreted normally by the interperter and JIT compiler increments the corresponding count variable. 
+
+       This process will be continued for every method once if any method count reaches threshold value then JIT compiler identifies that this method is repeatedly used method(Hot Spot). Immediately JIT compiler compiles that method and generates the corresponding native code. Next time JVM come accross that method call then JVM uses native code directly and executes it instead of interpreting once again so that performance of the system will be improved. The threshold count varied from JVM to JVM.
+
+        Some advanced JIT compiler will recompile generated native code if count reaches threshold value second time so that more optimized machine code will be generated. Internally profiler, which is the part of JIT compiler is responisble to identify hot spots.
