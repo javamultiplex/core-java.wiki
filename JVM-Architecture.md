@@ -395,3 +395,34 @@ JNI acts as mediator for java method calls and corresponding native libraries ie
 
 [[images/6.png]]
 
+# Class File Structure
+
+```java
+classFile{
+
+magic_number;
+minor_version;
+major_version;
+constant_pool_count;
+constant_pool[];
+access_flags;
+this_class;
+super_class;
+interface_count;
+interface[];
+fields_count;
+fields[];
+methods_count;
+methods[];
+attributes_count;
+attributes[];
+
+}
+
+```
+
+magic number
+minor_version and major_version 
+constant_pool_count
+constant_pool[] 
+access_flags 
