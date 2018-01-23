@@ -16,6 +16,7 @@ In this tutorial, you will get in-depth knowledge of following topics.
 11. Serialization
 12. Regular Expression
 13. Collection Framework
+14. Concurrent Collection
 14. Generics
 15. Garbage collection
 16. Internationalization
