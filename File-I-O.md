@@ -26,3 +26,60 @@ _**Example**_ – CharArrayWrite, FileWriter, BufferedWriter, PrintWriter etc
 * In Character Oriented Streams, all stream classes are ended with either Reader or Writer.
 
 > Java has declared all the streams in the form of predefined classes in a package “java.io” package.
+
+# File Operations
+1. **FileOutputStream**
+1. **FileInputStream**
+1. **FileReader**
+1. **FileWriter**
+
+## FileOutputStream
+
+It able to carry data from java application to a particular target file.
+
+### Example 
+
+```java
+public class FileOutputStreamDemo {
+
+	public static void main(String[] args) {
+
+		try (FileOutputStream fileOutputStream = new FileOutputStream("file1.txt", true)) {
+			String data = "Rohit Agarwal";
+			byte[] b = data.getBytes();
+			fileOutputStream.write(b);
+		} catch (IOException exception) {
+			exception.printStackTrace();
+		}
+	}
+
+}
+
+```
+## FileInputStream
+
+It able to carry data from a particular source file to java application.
+
+### Example 
+
+``` Java
+public class FileInputStreamDemo {
+
+	public static void main(String[] args){
+
+		try (FileInputStream fileInputStream = new FileInputStream("file1.txt")) {
+			int size = fileInputStream.available();
+			byte[] b = new byte[size];
+			fileInputStream.read(b);
+			String data = new String(b);
+			System.out.println(data);
+		} catch (FileNotFoundException exception) {
+			exception.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+}
+
+```
