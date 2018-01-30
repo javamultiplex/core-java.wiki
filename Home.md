@@ -12,7 +12,7 @@ In this tutorial, you will get in-depth knowledge of following topics.
 8. [Advance Multithreading Concepts](https://github.com/javamultiplex/core-java/wiki/Advanced-Multi-threading-Concepts)
 8. Inner class
 9. java.lang package
-10. File I/O
+10. [File I/O](https://github.com/javamultiplex/core-java/wiki/IO-Streams)
 11. Serialization
 12. Regular Expression
 13. Collection Framework
